@@ -42,7 +42,7 @@ jobs:
         run: |
           for i in 0 1 2 3 4 5 6 7; do echo "file 'chunks/chunk$i/chunk$i.mp4'" >> list.txt; done
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy silent.mp4
-          ffmpeg -y -i silent.mp4 -i public/audio/sunrise-train.wav -c:v copy -c:a aac -b:a 192k -shortest sunrise-train.mp4
+          ffmpeg -y -i silent.mp4 -i public/audio/sunrise-train.wav -c:v copy -af "apad,alimiter=limit=0.9" -c:a aac -b:a 192k -shortest sunrise-train.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: sunrise-train

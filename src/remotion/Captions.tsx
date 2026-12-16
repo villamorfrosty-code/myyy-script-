@@ -11,7 +11,7 @@ export type Caption = { w: string; f: number }; // text as displayed, first fram
 const FONT = "CaptionFont";
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
-export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+export const CAPTION_TUNE = { xHeight: 46, baseline: 700, outline: 7, shadow: 4 }; // at 960 px frame height
 
 export const useCaptionFont = () => {
   const [ready, setReady] = useState(false);
@@ -43,8 +43,8 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const s = CAPTION_TUNE.shadow * k;
   return (
     <>
-      <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px)` }}>{word}</div>
-      <div style={{ ...base, color: "#FCFCFC" }}>{word}</div>
+      <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px)` }}>{word.toUpperCase()}</div>
+      <div style={{ ...base, color: "#FFD92E" }}>{word.toUpperCase()}</div>
     </>
   );
 };
